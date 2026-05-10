@@ -13,6 +13,8 @@ public class PackCommandTests
     [TestInitialize]
     public void Initialize()
     {
+        if(!Directory.Exists("./TestOutput")) Directory.CreateDirectory("./TestOutput");
+        
         if(File.Exists(PackSvgOutputFile)) File.Delete(PackSvgOutputFile);
         if(File.Exists(PackHtmlOutputFile)) File.Delete(PackHtmlOutputFile);
     }
@@ -58,7 +60,7 @@ public class PackCommandTests
     {
         var app = GetApp();
 
-        var result = app.Run("pack", "-i", "./Resources", "-o", PackSvgOutputFile, "--html-test-output", PackHtmlOutputFile);
+        var result = app.Run("pack", "--stroke", "currentColor", "--fill", "rgb(from currentColor r g b / .5)", "-i", "./Resources", "-o", PackSvgOutputFile, "--html-test-output", PackHtmlOutputFile);
 
         Assert.AreEqual(0, result.ExitCode);
         
