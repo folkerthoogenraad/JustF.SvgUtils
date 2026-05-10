@@ -1,6 +1,5 @@
 using JustF.Svg;
 using JustF.Svg.Nodes;
-using Spectre.Console;
 using Spectre.Console.Cli;
 
 namespace JustF.SvgUtils.Commands;
@@ -9,7 +8,7 @@ public class PackCommand : Command<PackSettings>
 {
     protected override int Execute(CommandContext context, PackSettings settings, CancellationToken cancellationToken)
     {
-        var symbols = GetSvgFiles().Select(file =>
+        var symbols = GetSvgFiles(settings.InputDirectory).Select(file =>
         {
             var svg = SvgFile.FromFile(file);
 
@@ -30,24 +29,12 @@ public class PackCommand : Command<PackSettings>
 
         if (settings.Fill != null)
         {
-            foreach (var n in root.EnumerateAll())
-            {
-                if (n.Fill != null && n.Fill != "none")
-                {
-                    n.Fill = settings.Fill;
-                }
-            }
+            root.ReplaceFill(settings.Fill);
         }
         
         if (settings.Stroke != null)
         {
-            foreach (var n in root.EnumerateAll())
-            {
-                if (n.Stroke != null && n.Stroke != "none")
-                {
-                    n.Stroke = settings.Stroke;
-                }
-            }
+            root.ReplaceStroke(settings.Stroke);
         }
         
         var file = new SvgFile(root);
@@ -80,9 +67,9 @@ public class PackCommand : Command<PackSettings>
         File.WriteAllText(settings.OutputTestHtml, text);
     }
 
-    public IEnumerable<string> GetSvgFiles()
+    public IEnumerable<string> GetSvgFiles(string folder)
     {
-        foreach (var file in Directory.EnumerateFiles(".", "*.svg"))
+        foreach (var file in Directory.EnumerateFiles(folder, "*.svg"))
         {
             yield return file;
         }

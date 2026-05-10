@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/Misc/">
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="JustF.Svg/JustF.Svg.csproj" />
+  <Project Path="JustF.SvgUtils.Tests/JustF.SvgUtils.Tests.csproj" />
+  <Project Path="JustF.SvgUtils/JustF.SvgUtils.csproj" />
+</Solution>

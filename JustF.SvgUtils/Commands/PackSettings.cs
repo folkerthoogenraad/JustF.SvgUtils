@@ -7,8 +7,12 @@ public class PackSettings : CommandSettings
 {
     [CommandOption("-o|--output")]
     [Description("Output file path")]
-    public string Output { get; set; } = "icons.svg";
+    public string Output { get; set; } = "pack.svg";
 
+    [CommandOption("-i|--input")]
+    [Description("The input folder path")]
+    public string InputDirectory { get; set; } = ".";
+    
     [CommandOption("--stroke")]
     public string? Stroke { get; set; } = null;
 
